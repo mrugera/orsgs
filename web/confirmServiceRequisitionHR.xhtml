@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="text-align: center">
+            <b:label value="CONFIRM SERVICES REQUISITIONS"/>
+            <p:messages/>
+            <p:outputLabel value="#{MHCController.ha}"/>
+            <p:separator/>
+
+            <b:dataTable value="#{MHCController.fetchAllServiceRequisition(MHCController.ha)}" var="p">
+                <b:dataTableColumn label="Service" value="#{p.servicereName}"/>
+                <b:dataTableColumn label="Quntity" value="#{p.quantity}"/>
+                <b:dataTableColumn label="Price per unit" value="#{p.unitPrice}"/>
+                <b:dataTableColumn label="Supplier Name" value="#{p.supplierName}"/>
+                <b:dataTableColumn label="Supplier Telephone" value="#{p.supplierTelephone}"/>
+                <b:dataTableColumn>
+                    <h:form id="ser">
+
+                        <h:panelGroup rendered="#{p.purchaseStatus!='purchased'}">
+                            <b:commandButton value="confirm" icon="check" look="primary" oncomplete="PF('co').show()" action="#{MHCController.takeAllServiceCartLIst(p)}" update="@form"/>
+
+                        </h:panelGroup>
+                        <p:dialog widgetVar="co" header="Confirm Service">
+                            <b:label value="Are you sure you want Purchase? " />
+                            <p:separator/>
+
+                            <p:outputLabel value="#{p.servicereName}"/>
+                            <p:separator/>
+                            <b:commandButton value="YES" action="#{MHCController.saveServices()}" look="primary"/>
+                        </p:dialog>
+
+
+                    </h:form>
+                </b:dataTableColumn>
+
+            </b:dataTable>
+            <h:form>
+                <b:commandButton value="Print Rapport" look="primary" action="#{MHCController.approvedServiceRequiRapport()}" icon="print"/>
+
+            </h:form>
+
+        </p:panel>
+    </h:body>
+</html>
+

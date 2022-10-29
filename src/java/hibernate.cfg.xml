@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC "-//Hibernate/Hibernate Configuration DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.jdbc.Driver</property>
+        <property name="hibernate.connection.password">rugera</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/mhc</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="dialect"> org.hibernate.dialect.MySQL5Dialect </property>
+        <property name="show_sql">true</property>
+        <property name="hbm2ddl.auto">update</property>
+        <mapping class="orsgs.mhc.Domain.Employee" />
+        <mapping class="orsgs.mhc.Domain.Good" />
+        <mapping class="orsgs.mhc.Domain.Requisition" />
+        <!--<mapping class="orsgs.mhc.Domain.StoreInReturn"/>-->
+        <!--<mapping class="orsgs.mhc.Domain.StoreOutRequest"/>-->
+        <mapping class="orsgs.mhc.Domain.Department"/>
+<!--        <mapping class="orsgs.mhc.Domain.StoreIn"/>-->
+        <mapping class="orsgs.mhc.Domain.Services"/>
+        <mapping class="orsgs.mhc.Domain.RequestCartList"/>
+        <mapping class="orsgs.mhc.Domain.RequestCart"/>
+        <mapping class="orsgs.mhc.Domain.TESTUNIQUE"/>
+        <mapping class="orsgs.mhc.Domain.ReturnCartList"/>
+        <mapping class="orsgs.mhc.Domain.ReturnCart"/>
+        <mapping class="orsgs.mhc.Domain.GoodList"/>
+        <mapping class="orsgs.mhc.Domain.RequisitionCart"/>
+        <mapping class="orsgs.mhc.Domain.RequisitionServiceCart"/>
+        <mapping class="orsgs.mhc.Domain.RequisitionServiceCartList"/>
+        <mapping class="orsgs.mhc.Domain.ReturnTable"/>
+        <mapping class="orsgs.mhc.Domain.DamagedGood"/>
+        <mapping class="orsgs.mhc.Domain.Goodinstore"/>
+    </session-factory>
+</hibernate-configuration>

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel header="" style="text-align: center">
+            <b:label value="LISTE OF APPROVED SERVICES FOR DELIVERY"/>
+            <p:separator/>
+             <b:dataTable value="#{MHCController.fetchAllRequisitionService()}" var="regood" pageLengthMenu="2,4,6,8,10" class="test" save-state="true">
+                <b:dataTableColumn label="RequisitionNo" value="#{regood.requiServNum}"/>
+                <b:dataTableColumn label="Date" value="#{regood.requisitionDate}"/>
+                <b:dataTableColumn label="Department Decision" value="  #{regood.departmentApproval}"/>
+                <b:dataTableColumn label="Daf Decision" value="#{regood.dafApproval}"/>
+                
+                <b:dataTableColumn label="Action">
+                    <h:form id="fom3">
+                        <!--<p:commandButton value="Record Service" icon="ui-icon-check" action="#/{MHCController.takeServiceID(regood.requiServNum)}" ajax="false"/>-->
+                        <b:commandButton value="Record Service" icon="check" action="#{MHCController.gowithServiceID(regood.requiServNum)}" ajax="false"/>
+                    </h:form>
+                </b:dataTableColumn>
+            </b:dataTable>
+        </p:panel>
+    </h:body>
+</html>
+

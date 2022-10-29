@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+         <p:panel header="Stock Returns Done " style="text-align: center">
+
+
+            
+
+
+
+            <b:dataTable  value="#{MHCController.fetchAllRequest()}"  var="storeout" paginated="true" searching="true">
+
+                <b:dataTableColumn label="Request Number" header-style='color:blue' orderable="false" value="#{storeout.requestCode}"/>
+
+                <b:dataTableColumn label="Good" orderable="false" header-style='color:blue' value="#{storeout.good.goodName}"/>
+
+                <b:dataTableColumn label=" Request Date " orderable="false" header-style='color:blue' value=""/>
+                <b:dataTableColumn label="Quantity Requested " orderable="false" header-style='color:blue' value="#{storeout.quantityRequested}"/>
+                <b:dataTableColumn label="Logistics Decision" orderable="false" header-style='color:blue' value="#{storeout.logisticApproval}"/>
+                
+            </b:dataTable>
+
+
+        </p:panel>
+    </h:body>
+</html>
+

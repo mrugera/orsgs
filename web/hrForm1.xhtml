@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <style>
+            .ui-layout-pane {
+                border: 0;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <!--<h:form>-->
+        <p:layout fullPage="true">
+            <p:layoutUnit position="north" size="140">
+                <h:form>
+                    <img src="MHCImages/mhcEn2.png" alt="MHCLogo" width="80%" height="106px" />
+                    <p:splitButton value="#{MHCController.logedInusername}" icon="ui-icon-person" style="font-size: 12px; margin-right: 0px;float: right;" >
+                        <p:menuitem value="logout" action="#{MHCController.logout()}"  style="font-size: 16px;" ajax="false"/>
+                    </p:splitButton>
+                </h:form>
+
+            </p:layoutUnit>
+            <p:layoutUnit position="south" size="50px">
+                <p style="text-align: center;padding: 18px 0px 5px 0px;color: white;font-family: serif;background-color: #003366;width: auto;">&copy; Copyright reserved to MARTIN MUKUNZI RUGERA</p>
+
+
+            </p:layoutUnit>
+            <p:panel header="#{MHCController.logedInusername}">
+
+            </p:panel>
+            <p:layoutUnit position="west" header="HUMAN RESOURCE MENU" size="300" collapsible="true" style="font-size: 14px">
+                <h:form>
+                    <p:panelMenu>
+                        <p:submenu label="REQUISITION">
+
+                            <p:menuitem value="New Good Requisition" icon="ui-icon-plus" action="#{MHCController.callHRRequisition()}" ajax="false"/>
+
+                            <p:menuitem value="Commented Good Requisitions" icon="ui-icon-pencil" action="#{MHCController.showCommentedRequisition()}" ajax="false"/>
+                            <p:menuitem value="Pending Service Requisition" icon="ui-icon-check" action="#{MHCController.callviewPendingServiceRequi()}" ajax="false"/>
+                            <p:menuitem value="Record Service" icon="ui-icon-plus" action="#{MHCController.callConfirmServiceRequisition()}" ajax="false"/>
+                            <p:menuitem value="Pending Good requisition" icon="ui-icon-alert" action="#{MHCController.callPendingGoodrequisition()}" ajax="false"/>
+                            <p:menuitem value="Approved Good Requisition" icon="ui-icon-check" ajax="false" action="#{MHCController.callApprovedGoodRequisition()}"/>
+                            
+
+
+                        </p:submenu>
+                        <p:submenu label="GOOD">
+
+                            <p:menuitem value="Record Goods" icon="ui-icon-plus" action="#{MHCController.callRecordGood()}" ajax="false"/>
+                            <p:menuitem value="record goods" icon="ui-icon-disk"  action="#{MHCController.callAddGood()}" ajax="false"/>
+
+                            <p:menuitem value="Institution Store" action="#{MHCController.callViewHRstore()}" ajax="false" icon="ui-icon-cart"/>
+                        </p:submenu>
+                        <p:submenu label="STOCKOUT REQUEST">
+                            <p:menuitem value="Confirm request " icon="ui-icon-check" action="#{MHCController.callViewRequestHR()}" ajax="false"/>
+                            <p:menuitem value="Approved request" icon="ui-icon-check" action="#{MHCController.allApprovedRequest()}" ajax="false"/>
+
+                        </p:submenu>
+                        <p:submenu label="STOCKIN RETURN">
+                            <p:menuitem value="Confirm returns " action="#{MHCController.callViewReturnHR()}" ajax="false" icon="ui-icon-check"/>
+                            <p:menuitem value="Approved Returns" ajax="false" icon="ui-icon-check" action="#{MHCController.allApprovedReturns()}"/>
+
+
+                        </p:submenu>
+                        <p:submenu label="EMPLOYEE">
+                           
+                            <p:menuitem value="View Employee" action="#{MHCController.callViewEmployeeHRList()}" ajax="false" icon="ui-icon-check"/>
+                            
+                        </p:submenu>
+                        <p:submenu label="MY CREDENTIALS">
+                            <p:menuitem value="View info" />
+                            <p:menuitem value="Change password" action="#{MHCController.callChangePasswordHr()}" ajax="false" icon="ui-icon-pencil"/>
+                        </p:submenu>
+                        <p:submenu label="Rapport">
+                            <p:menuitem value="Generate Rapport" action="#{MHCController.hrrapport()}" ajax="false"/>
+                            
+                        </p:submenu>
+                    </p:panelMenu>
+
+
+                </h:form>
+            </p:layoutUnit>
+            <p:layoutUnit position="center">
+                <!--<h:form>-->
+                <ui:include src="#{MHCController.hrpage}"/>
+                <!--<img src="RainBack.jpg" alt="MHCLogo" width="100%" height="100%" />-->
+
+                <!--</h:form>-->
+            </p:layoutUnit>
+        </p:layout>
+        <!--</h:form>-->
+    </h:body>
+</html>
+

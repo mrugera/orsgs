@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+    <h:head>
+        <title>Facelet Title</title>
+            <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet"></link>
+        <style>
+            .ui-layout-pane {
+                border: 0;
+            }
+               .ui-icon.fa {
+                text-indent:0px;
+                background-image:none;
+            }
+        </style>
+    </h:head>
+    <h:body>
+        <p:layout fullPage="true">
+            <p:layoutUnit position="north" size="140">
+
+
+                <h:form>
+                    <img src="MHCImages/mhcEn2.png" alt="MHCLogo" width="80%" height="106px" />
+                    <p:splitButton value="#{MHCController.logedInusername}" icon="ui-icon-person" style="font-size: 12px; margin-right: 0px;float: right;" >
+                        <p:menuitem value="logout" action="#{MHCController.logout()}"  style="font-size: 16px;" ajax="false"/>
+                    </p:splitButton>
+                </h:form>
+
+
+
+
+
+
+            </p:layoutUnit>
+            <p:layoutUnit position="south" size="50px">
+                <p style="text-align: center;padding: 18px 0px 5px 0px;color: white;font-family: serif;background-color: #003366;width: auto;">&copy; Copyright reserved to MHC and Developpers</p>
+
+
+            </p:layoutUnit>
+            <p:layoutUnit position="west" header="ADMIN  MENU" size="300" collapsible="true" style="font-size: 14px" >
+                <h:form>
+                    <p:panelMenu >
+                        <p:submenu label="Employee">
+                            <p:menuitem value="Add new employee" icon="fa fa-save"  action="#{MHCController.callAddEmployee()}" ajax="false"/>
+                            <p:menuitem value="view employee" icon="ui-icon-check" action="#{MHCController.callEmployeeViewAdmin()}" ajax="false"/>
+                        
+                        </p:submenu>
+                        <p:submenu label="Department">
+                            
+                            <p:menuitem value="add department" icon="ui-icon-plus"  action="#{MHCController.callAddNewDep()}" ajax="false"/>
+                           
+                        </p:submenu>
+
+
+                    </p:panelMenu>
+
+
+                </h:form>
+            </p:layoutUnit>
+            <p:layoutUnit position="center">
+
+                <!--<h:form>-->
+
+                    <ui:include src="#{MHCController.navigationpages}"/>
+                   
+
+                <!--</h:form>-->
+            </p:layoutUnit>
+        </p:layout>
+    </h:body>
+</html>
+

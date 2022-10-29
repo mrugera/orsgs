@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel header="Pending Requests" style="text-align: center">
+            <b:label value="List of Commented Request"/>
+            <p:messages/>
+            <b:dataTable value="#{MHCController.listedeCommentedRequestApplicant}" var="co">
+                <b:dataTableColumn label="RequesetNum" value="#{co.requestCode}"/>
+                <b:dataTableColumn label="Date" value="#{co.requestDate}"/>
+                <b:dataTableColumn label="Departmend Decision" value="#{co.departmentApproval}"/>
+                <b:dataTableColumn label="Actions">
+                    <h:form id="fo">
+                        <p:commandButton icon="ui-icon-pencil" oncomplete="PF('display').show()" action="#{MHCController.fetchAllRequisitionCartListDepa(co.requestCode)}" update="dt: d3: fo:"/>
+                        <p:dialog header="" widgetVar="display" id="d3">
+                            <b:dataTable value="#{MHCController.fetchAllRequestByRequeList(co.requestCode)}" var="vi" id="dt">
+                                <b:dataTableColumn label="Item Name" value="#{vi.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity Requested" value="#{vi.quantityrequested}"/>
+                                <b:dataTableColumn label="Quantity Received" value="#{vi.quantityreceived}"/>
+                            </b:dataTable>
+                        </p:dialog>
+                        <p:commandButton value="View Comment" oncomplete="PF('comment').show()" update="cm: fo:"/>
+                        <p:dialog widgetVar="comment" header="Comment on #{co.requestCode}" id="cm">
+                            <p:outputLabel value="#{co.deptComment}"/>
+                        </p:dialog>
+                         <p:commandButton value="Edit my list" icon="ui-icon-pencil" action="#{MHCController.takeRequestCartNo(co.requestCode)}" ajax="false"/>
+                    </h:form>
+                </b:dataTableColumn>
+            </b:dataTable>
+        </p:panel>
+    </h:body>
+</html>
+

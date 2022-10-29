@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel>
+            <b:label value="">
+                <h1 style="text-align: center;font-size:  20px"><b:label value="LIST OF APPROVED STORE IN REQUEST"/></h1>
+            </b:label>
+            <p:messages/>
+            <p:separator/>
+            <b:dataTable  value="#{MHCController.allApprovedRequestHR()}"  var="reqcart" pageLengthMenu="5,10,15">
+
+                <b:dataTableColumn label="Request Code" header-style='color:blue' orderable="false" value="#{reqcart.requestCode}"/>
+                <b:dataTableColumn label=" Request Date " orderable="false" header-style='color:blue' value="#{reqcart.requestDate}"/>
+
+                <b:dataTableColumn label="Department Decision" orderable="false" header-style='color:blue' value="#{reqcart.departmentApproval}"/>
+                <b:dataTableColumn label="Logistic Decision" orderable="false" header-style='color:blue' value="#{reqcart.logisticApproval}"/>
+                <b:dataTableColumn label="Action" orderable="false" header-style='color:blue' >
+                    <h:form id="dap11">
+
+                        <b:commandButton icon="view" oncomplete="PF('pa').show()"  update="dap: dap1: dap11:" action="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}"  value="view" look="primary" />
+                        <p:dialog widgetVar="pa" header="Item List on #{reqcart.requestCode}"  id="dap1">
+
+                            <b:dataTable value="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" var="j" id="dap">
+                                <b:dataTableColumn label="Item Name" value="#{j.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity Requested" value="#{j.quantityrequested}"/>
+                                <b:dataTableColumn label="Quantity Received" value="#{j.quantityreceived}"/>
+
+                            </b:dataTable>
+                        </p:dialog>
+
+                    </h:form>
+                </b:dataTableColumn>
+
+
+            </b:dataTable>
+        </p:panel>
+    </h:body>
+</html>
+

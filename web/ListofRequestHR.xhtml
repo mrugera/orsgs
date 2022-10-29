@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form id="rw">
+
+            <p:messages/>
+            <p:outputLabel value="Item on #{MHCController.id}"/>
+                <p:separator/>
+            <b:dataTable value="#{MHCController.fetchAllRequestByRequeList(MHCController.id)}" var="li">
+                <b:dataTableColumn label="Item" value="#{li.good.goodName}"/>
+                <b:dataTableColumn label="Quantity Requested" value="#{li.quantityrequested}"/>
+                <b:dataTableColumn label="Quantity Received" value="#{li.quantityreceived}"/>
+                <b:dataTableColumn label="Action">
+                    <h:panelGroup rendered="#{li.sta !='approved'}">
+                    <b:commandButton value="Approve" action="#{MHCController.requestCartListInfo(li)}" oncomplete="PF('approve').show()" update="pn1: d2: rw:" icon="ui-icon-check"/>
+                    </h:panelGroup>
+                    <p:dialog widgetVar="approve" header="Approval Form of #{MHCController.requestcartList.good.goodcode}" id="d2">
+                        <b:panelGrid columns="1" id="pn1">
+                            <b:inputText label="Quantity Requested" value="#{MHCController.requestcartList.quantityrequested}" />
+                            <b:label value="#{MHCController.requestcartList.good.quantity} in store"/>
+                            <b:inputText label="Insert quantity " value="#{MHCController.requestcartList.quantityreceived}"/>
+                           
+                            <b:commandButton value="Confirm" action="#{MHCController.confirmRequestHR()}"  ajax="false"  icon="check" look="primary"/>
+                          
+                        </b:panelGrid>
+
+                    </p:dialog>
+                    
+                </b:dataTableColumn>
+            </b:dataTable>
+                <b:commandButton value="Print Rapport" action="#{MHCController.rapportAfterRequestConfirm()}"/>
+                
+<!--            <p:growl id="message" showDetail="true"/>
+            <p:outputLabel value="#/{MHCController.id}"/>
+
+            <p:dataTable value="#/{MHCController.fetchAllRequestByRequeList(MHCController.id)}" var="li">
+                <p:column>
+                    #/{li.cartID}
+                    
+                </p:column>
+                <p:column>
+                    #/{li.quantityrequested}
+                </p:column>
+                <p:column>
+                    #/{li.quantityreceived}
+                </p:column>-->
+<!--                <p:column headerText="Actions">
+                    <p:commandButton value="Approve" action="#/{MHCController.requestCartListInfo(li)}" oncomplete="PF('approve').show()" update="@widgetVar(approve)"/>
+                    <p:dialog widgetVar="approve" header="#/{MHCController.requestcartList.cartID}">
+                        <h:panelGrid columns="1">
+                            <b:inputText label="Quantity Requested" value="#/{MHCController.requestcartList.quantityrequested}"/>
+                            <b:inputText label="Insert quantity " value="#/{MHCController.requestcartList.quantityreceived}"/>
+                            <p:commandButton value="Confirm" action="#/{MHCController.confirmRequestHR()}" update="message" ajax="false"/>
+                        </h:panelGrid>
+
+                    </p:dialog>
+                </p:column>
+
+            </p:dataTable>-->
+        </h:form>
+    </h:body>
+</html>
+

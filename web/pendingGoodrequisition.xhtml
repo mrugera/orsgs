@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="text-align: center">
+        
+             <p:messages/>
+            <b:label value="PENDING GOODS REQUISITIONS"/>
+            <p:separator/>
+            <b:dataTable  value="#{MHCController.fetchPendingGoodRequisition()}"  var="requi" border="false" pageLengthMenu="2,4.6,8">
+                <b:dataTableColumn label="Requisition Number" header-style='color:blue' orderable="false" value="#{requi.requisitionNum}"/>
+                <b:dataTableColumn label="Date" header-style='color:blue' orderable="false" value="#{requi.requisitionDate}"/>
+                <b:dataTableColumn label=" Department Decision " orderable="false" header-style='color:blue' value="#{requi.departmentApproval}"/>
+                <b:dataTableColumn label=" DAF Decision " orderable="false" header-style='color:blue' value="#{requi.dafApproval}"/>
+                <b:dataTableColumn label=" SEO Decision " orderable="false" header-style='color:blue' value="#{requi.seoApproval}"/>
+                <b:dataTableColumn label=" Good requisition Decision " orderable="false" header-style='color:blue' value="#{requi.requisitionLastDecision}"/>
+                <b:dataTableColumn label="Action">
+                    <h:form>
+                        <b:commandButton icon="pencil" oncomplete="PF('p').show()"  update="@form" action="#{MHCController.fetchAllGoodCartListDepa(requi)}" value="view Items" look="primary"/>
+                        <p:dialog widgetVar="p" header="Item List on #{requi.requisitionNum}" id="d4">
+
+                            <b:dataTable value="#{MHCController.fetchAllGoodCartListDepa(requi.requisitionNum)}" var="v">
+                                
+                                <b:dataTableColumn label="Item Name" value="#{v.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity" value="#{v.quantity}"/> 
+                                <b:dataTableColumn label="Price Per Quantity" value="#{v.unitPrice}"/>
+                                <b:dataTableColumn label="Supplier Name" value="#{v.supplierName}"/>
+                                <b:dataTableColumn label="Telephone" value="#{v.supplierTelephone}"/>
+                            </b:dataTable>
+
+
+
+                        </p:dialog>
+                        <b:commandButton  action="#{MHCController.givemeGoodRequisition(requi)}" update="@form" oncomplete="PF('jano1').show()" look="danger" icon="trash" tooltip="CANCEL REQUISITION"/>
+                        <p:dialog widgetVar="jano1" header="Confirmation Dialog" width="400">
+                            <!--<p:confirm header="Are you sure you want Purchase?"/>-->
+                            
+                            <p:separator/>
+                            <p:outputLabel value="#{requi.requisitionNum}"/>
+                            <p:separator/>
+                            <b:commandButton value="YES" action="#{MHCController.cancelGoodRequisition(requi)}" look="primary"/>
+                            <b:commandButton value="No"  onclick="PF('cancel').hide()" look="success"/>
+                        </p:dialog>
+                        <!--<b:commandButton value="Print" icon="print" action="#/{MHCController.generateApprovedGoodRequisition(requi.requisitionNum)}" ajax="false" look="primary"/>-->
+                    </h:form>
+                </b:dataTableColumn>
+            </b:dataTable>
+        </p:panel>
+    </h:body>
+</html>
+

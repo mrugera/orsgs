@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        
+            <p:panel>
+                <b:label value="">
+                    <h1 style="text-align: center;font-size:  20px"><b:label value="LIST OF PENDING RETURNS"/></h1>
+                </b:label>
+                        <p:messages/>
+                <p:separator/>
+                <b:dataTable value="#{MHCController.fetchAllReturnTable()}" var="r">
+                  
+                    <b:dataTableColumn label="ReturnNO" value="#{r.returnCode}"/>
+                    <b:dataTableColumn label="Good Returned" value="#{r.requestcartlist.good.goodName}"/>
+                    <b:dataTableColumn label="Quantity Returned" value="#{r.quantityReturned}"/>
+                    <b:dataTableColumn label="State of Returned Good" value="#{r.stateofreturn}"/>
+                    <b:dataTableColumn label="StockReturn Status" value="#{r.returndecision}"/>
+                    <b:dataTableColumn label="Action">
+                        <!--<b:commandButton value="Confirm Return" look="primary" action="#/{MHCController.confirmReturnHR(r)}"/>-->
+                        <h:form id="test">
+                            <b:commandButton value="Confirm Return" oncomplete="PF('co').show()" action="#{MHCController.takeAllRetturns(r)}" update="test:" look="primary" icon="check"/>
+                        <p:dialog widgetVar="co" header="Confirm #{MHCController.returntable.returnCode}">
+                            <p:outputLabel value="Sure want confirm this return? " />
+                            <p:separator/>
+                            <p:outputLabel value="#{MHCController.returntable.requestcartlist.good.goodName}" style="margin-left: 80px;"/>
+                            <p:separator/>
+                            <b:commandButton value="YES" action="#{MHCController.confirmReturnHR(r)}" look="primary" style="margin-left: 80px;"/>
+                        </p:dialog>
+                        </h:form>
+                        
+                    </b:dataTableColumn>
+                </b:dataTable>
+            </p:panel>
+        
+    </h:body>
+</html>
+

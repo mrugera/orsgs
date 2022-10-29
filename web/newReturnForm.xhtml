@@ -1,0 +1,60 @@
+<!--7<?xml version='1.0' encoding='UTF-8' ?>-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <style>
+            .ui-layout-pane {
+                border: 0;
+            }
+        </style>
+    </h:head>
+    <h:body>
+
+<h:form id="fom89">
+            <!--style="text-align: center"-->
+            <p:panel>
+                <p:messages/>
+                <b:label value="" style="text-align: center">
+                    <p style="text-align: center"><b:label value="GOODS RECEIVED"/></p>
+                </b:label>
+                <p:separator/>
+                <b:dataTable value="#{MHCController.listedeCartAccordingApplicant}" var="gr" id="d10"  pageLengthMenu="2,4,6,8,10" >
+
+                    <b:dataTableColumn label="Good Code" value="#{gr.good.goodcode}" orderable="false"/>
+                    <b:dataTableColumn label="Good Name" value="   #{gr.good.goodName}" orderable="false"/>
+                    <b:dataTableColumn label="Quantity" value="#{gr.quantityreceived}" orderable="false"/>
+                    <b:dataTableColumn label="Action" orderable="false">
+
+                        <b:commandButton value="Return" icon="send" look="primary" update="fom89:" oncomplete="PF('return').show()" action="#{MHCController.takeAllRequestcartlist1(gr)}"/>
+                        <p:dialog widgetVar="return" header="Return #{MHCController.requestcartList.good.goodName}">
+                            <h:panelGrid columns="1" cellpadding="3" cellspacing="2">
+                                <b:inputText  label="ReturnNo" style="margin-left: 60px" value="#{MHCController.returntable.returnCode}"/>
+                                <br/>
+                                <b:inputText label="ItemRecReference" value="#{MHCController.requestcartList.cartID}"/>
+                                 <br/>
+                                <b:inputText label="Quantity to Return" value="#{MHCController.returntable.quantityReturned}"/>
+                                <br/>
+                                <b:inputTextarea label="Reason for Return" value="#{MHCController.returntable.reasonforreturn}"/>
+                                <br/>
+                                <b:selectOneMenu label="State of return" style="margin-left: 36px" value="#{MHCController.returntable.stateofreturn}">
+                                    <f:selectItem itemValue="Working" itemLabel="Working"/>
+                                    <f:selectItem itemValue="Damaged" itemLabel="Damaged"/>
+                                </b:selectOneMenu>
+                                <br/>
+                                <b:commandButton  look="primary" icon="send" style="margin-left: 160px" value="confirm" action="#{MHCController.recordGoodsReturn()}"/>
+                            </h:panelGrid>
+                        </p:dialog>
+
+                    </b:dataTableColumn>
+                </b:dataTable>
+            </p:panel>
+
+        </h:form>
+    </h:body>
+</html>
+

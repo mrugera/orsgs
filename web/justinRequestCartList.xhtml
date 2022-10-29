@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Facelet Title</title>
+        <style>
+            .ui-layout-pane {
+                border: 0;
+            }
+
+
+        </style>
+    </h:head>
+    <h:body>
+        <h:form>
+
+            <p:messages/>
+            <p:tabView style="height: 500px">
+                <p:tab title="New Request">
+                    <p:layout>
+                        <p:layoutUnit position="center" size="300">
+                            <h:panelGrid columns="1">
+                                <p:outputLabel value="RequestForm NO"/>
+                                <b:inputText value="#{MHCController.requestcart.requestCode}" readonly="true"/>
+                                <p:outputLabel value="RequestItem Num"/>
+                                <b:inputText value="#{MHCController.requestcartList.cartID}"/>
+                                <p:outputLabel value="Request item"/>
+                                <p:selectOneMenu value="#{MHCController.good.goodcode}" filter="true">
+                                    <f:selectItem itemLabel="--------select--------"/>
+                                    <f:selectItems value="#{MHCController.fetchAllGood()}" var="g" itemValue="#{g.goodcode}" itemLabel="#{g.goodName}"/>
+                                </p:selectOneMenu>
+                                <p:outputLabel value="Quantity Requested"/>
+                                <b:inputText value="#{MHCController.requestcartList.quantityrequested}"/>
+
+
+
+                                <b:commandButton value="Add to list" action="#{MHCController.addItemsToCartWizard()}" update="@form"/>
+
+                            </h:panelGrid>
+                        </p:layoutUnit>
+                        <p:layoutUnit position="east" size="700">
+                            
+                            <b:dataTable value="#{MHCController.listedeCart}" var="re" pageLengthMenu="2,4,6,8">
+                                <b:dataTableColumn label="Item Name" value="#{re.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity Requested" value="#{re.quantityrequested}"/>
+                                <b:dataTableColumn label="Action">
+                                    
+                                <b:commandButton icon="trash" ajax="true" action="#{MHCController.removeRequestList(re)}" update="@form" look="danger"/>
+                                
+                                </b:dataTableColumn>
+                              
+                            </b:dataTable>
+                            <b:commandButton value="Submit" style="margin-left: 43%" look="primary" action="#{MHCController.recordStockRequestCarts()}"/>
+                        </p:layoutUnit>
+                    </p:layout>
+
+
+
+
+                </p:tab>
+                <p:tab title="View Pending">
+                    <h:panelGrid columns="1" cellpadding="2">
+
+                        <!--<h:outputText value="Francis Ford Coppola's legendary..." />-->
+                    </h:panelGrid>
+                </p:tab>
+
+            </p:tabView>
+
+        </h:form>
+    </h:body>
+</html>
+

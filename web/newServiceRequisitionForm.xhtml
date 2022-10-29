@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <style>
+            .customDialog {
+                background: white;
+            }
+
+            .ui-dialog.customDialog .ui-dialog-content {
+                padding: 0;
+                margin: 20px 10px;
+            }
+            .ui-dialog-titlebar.ui-widget-header.customDialog {
+                background: green;
+                color: black;
+                box-shadow: none;
+                float: right;
+            }
+            .ui-dialog-titlebar{
+                color: forestgreen;
+                text-align: center;
+            }
+            /*            .ui-widget-header{
+                            text-align: center;
+                            color: gray;
+                        }*/
+            .ui-dialog-content{
+                text-align: center;
+            }
+            .ui-panel .ui-panel-titlebar{
+                padding: 0;
+                /*color: green;*/
+            }
+            .ui-panel-content, .ui-widget-content{
+                /*color: blue;*/
+            }
+            .ui-panel .ui-panel-content{
+                padding: 0;
+            }
+            /*            .ui-dialog - Container element of dialog
+            .ui-dialog-titlebar - Title bar
+            .ui-dialog-title-dialog - Header text
+            .ui-dialog-titlebar-close - Close icon
+            .ui-dialog-content Dialog - body*/
+
+
+            .ui-layout-pane {
+                border: 0;
+            }
+
+        </style>
+    </h:head>
+    <h:body>
+          <h:form>
+            <p:messages/>
+            <p:tabView style="height: 500px;width: auto;">
+              
+                <p:tab title="New Service Requisition">
+                    <p:layout>
+                        <p:layoutUnit position="west" style="width: 600px;height: 300px;">
+                            <h:panelGrid columns="2" cellpadding="2">
+                                <h:outputLabel value="Requisition Bill NO"/>
+                                <b:inputText value="#{MHCController.requiservicecart.requiServNum}" />
+
+                                <h:outputLabel value="Service"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.servicereName}"/>
+
+                                <h:outputLabel value="Quantity"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.quantity}" />
+                                <h:outputLabel value="Unit Per Price"/>
+                                <b:inputText  value="#{MHCController.requiservicecartlist.unitPrice}" />
+                                <h:outputLabel value="Supplier Name"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.supplierName}"/>
+                                <h:outputLabel value="Telephone"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.supplierTelephone}"  mask="+250 799999999"/>
+
+
+
+
+                            </h:panelGrid>
+                            <b:commandButton update="@form" value="Add Item" action="#{MHCController.addRequisitionServiceCart()}" style="margin-left: 55%;" look="primary"/>
+                            <p:layoutUnit position="west" size="0">
+                                
+                            </p:layoutUnit>
+                        </p:layoutUnit>
+                        <p:layoutUnit position="center" size="700">
+                            <b:dataTable value="#{MHCController.listedeservice}" var="li">
+                                <b:dataTableColumn label="Service" value="#{li.servicereName}"/>
+                                <b:dataTableColumn label="Quantity" value="#{li.quantity}"/>
+                                <b:dataTableColumn label="Price/Unit" value="#{li.unitPrice}"/>
+                                <b:dataTableColumn label="Supplier" value="#{li.supplierName}"/>
+                                <b:dataTableColumn label="Tel" value="#{li.supplierTelephone}"/>
+                                <b:dataTableColumn label="Action">
+                                    <b:commandButton icon="trash" ajax="true" action="#{MHCController.removeServiceRequisitionList(li)}" update="@form" look="danger" tooltip="Remove"/>
+                                
+                                </b:dataTableColumn>
+                            </b:dataTable>
+                            <b:commandButton value="Submit" style="margin-left: 43%" ajax="false" action="#{MHCController.saveNewServiceRequisition()}" look="primary"/>
+                        </p:layoutUnit>
+                    </p:layout>
+                </p:tab>
+
+            </p:tabView>
+        </h:form>
+
+
+
+    </h:body>
+</html>
+

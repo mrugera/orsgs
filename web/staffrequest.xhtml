@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form id="fom90">
+            <p:panel style="text-align: center">
+                <b:label value="LISTE OF REQUEST SUBMITTED" />
+                <p:messages/>
+                <p:separator/>
+                <b:dataTable  value="#{MHCController.listedeRequestAccordingApplicant}"  var="reqcart" paginated="true" searching="true" page-length-menu="5" >
+
+                    <b:dataTableColumn label="Request Code" header-style='color:blue' orderable="false" value="#{reqcart.requestCode}" />
+
+                    <b:dataTableColumn label=" Submission Date " orderable="false" header-style='color:blue' value="#{reqcart.requestDateMade}"/>
+
+                    <b:dataTableColumn label="Department Decision" orderable="false" header-style='color:blue' value="#{reqcart.departmentApproval}"/>
+                   
+                    <b:dataTableColumn label="Logistics Decision" orderable="false" header-style='color:blue' value="#{reqcart.logisticApproval}"/>
+                    <b:dataTableColumn label="Action">
+
+                        <!--<h:form>-->
+                        <b:commandButton value="View Details" oncomplete="PF('#{reqcart.requestCode}').show()" icon="ui-icon-check" >
+                            <p:ajax listener="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" update="dia: dt99: fom90:"/>
+                        </b:commandButton>
+
+                        <p:dialog widgetVar="#{reqcart.requestCode}" modal="false" header="Details on #{reqcart.requestCode} "  width="600" height="400" id="dt99">
+                            <p:panel> 
+                                <b:dataTable value="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" var="ag" id="dia">
+                                    <b:dataTableColumn label="Code" value="#{ag.cartID}" orderable="false"/>
+                                    <b:dataTableColumn label="Good" value="#{ag.good.goodName}" orderable="false"/>
+                                    <b:dataTableColumn label="Quantity Requested" value="#{ag.quantityrequested}" orderable="false"/>
+                                </b:dataTable>
+                            </p:panel>
+
+                        </p:dialog>
+                        <!--<b:commandButton  icon="trash" tooltip="CANCEL REQUEST" ajax="false"/>-->
+                        <!--<p:commandButton icon="print" title="print" action="#/{MHCController.generateApprovedRequests(reqcart.requestCode)}" ajax="false"/>-->
+
+
+                        <b:commandButton  action="#{MHCController.givemeRequestCart(reqcart)}" update="@form" oncomplete="PF('co').show()" look="danger" icon="trash" tooltip="CANCEL REQUEST"/>
+                        <p:dialog widgetVar="co" header="Confirm CANCEL" width="400">
+                            <!--<p:confirm header="Are you sure you want Purchase?"/>-->
+
+                            <p:separator/>
+                            <p:outputLabel value="#{reqcart.requestCode}"/>
+                            <p:separator/>
+                            <b:commandButton value="YES" action="#{MHCController.cancelRequestStaff(reqcart)}" look="primary"/>
+                            <b:commandButton value="No"  onclick="PF('cancel').hide()" look="success"/>
+                        </p:dialog>
+
+
+                    </b:dataTableColumn>
+
+                </b:dataTable>
+
+            </p:panel>
+        </h:form>
+    </h:body>
+</html>
+

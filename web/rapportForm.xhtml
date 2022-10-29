@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="height: 500px">
+            <b:label value="Rapport FORM"/>
+
+            <p:tabView style="height: 400px">
+                <p:tab title="Requisition for Services Rapport">
+
+
+                    <h:form>
+                        <h:panelGrid columns="1">
+                            <b:label value="Rapport of all Service Requisition Made"/>
+                            <p:separator/>
+                            <b:commandButton value="Print" icon="print"  look="primary" action="#{MHCController.allservicerequisitionrapport()}" />
+                        </h:panelGrid>
+
+
+
+                    </h:form>
+                    <h:form>
+                        <h:panelGrid style="margin-left: 230px;margin-top: -100px;">
+                            <b:label value="Service Requisition Rapport by Applicant"/>
+                            <p:separator/>
+                            <p:selectOneMenu value="#{MHCController.emId}" filter="true">
+                                <f:selectItems value="#{MHCController.fetchAllEmployee()}" var="e" itemValue="#{e.ID}" itemLabel="#{e.fname}"/>
+
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" look="warning" action="#{MHCController.approveServiceRequiRapport()}" style="margin-top: -65px;margin-left: 155px;"/>
+                        </h:panelGrid>
+
+                    </h:form>
+
+
+
+                    <h:form>
+
+                        <h:panelGrid style="margin-left: 470px;margin-top: -124px;" columns="3">
+                            <b:label value="Service Requisition rapport by Time"/>
+
+                            <!--<p:separator/>-->
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Starting Date"/>
+                            <p:calendar label="Starting Date" title="Starting date" placeholder="Starting date" pattern="yyyy-MM-dd" value="#{MHCController.startdate}"/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Ending Date"/>
+                            <p:calendar label="Ending Date" placeholder="Ending Date" pattern="yyyy-MM-dd" value="#{MHCController.enddate}"/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value=""/>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.generateServiceRequiRapportbyTime()}" style="margin-top: -85px;margin-left: 210px;"/>
+                            <!--</h:panelGrid>-->
+                        </h:panelGrid>
+                    </h:form>
+
+
+
+
+                </p:tab>
+                <p:tab title="Requisition for Goods rapport">
+                    <h:form>
+                        <h:panelGrid columns="3">
+                            <b:label value="Good Requisition rapport by Time"/>
+
+                            <p:separator/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Starting Date"/>
+                            <p:calendar label="Starting Date" title="Starting date" placeholder="Starting date" pattern="yyyy-MM-dd" value="#{MHCController.startdate}"/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Ending Date"/>
+                            <p:calendar label="Ending Date" placeholder="Ending Date" pattern="yyyy-MM-dd" value="#{MHCController.enddate}"/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value=""/>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.generateGoodRequiRapportbyTime()}" style="margin-top: -85px;margin-left: 210px;"/>
+                            <!--</h:panelGrid>-->
+                        </h:panelGrid>
+                    </h:form>
+                    <h:form>
+                        <h:panelGrid style="margin-left: 250px;">
+                            <b:label value="Good Requisition Rapport by Applicant"/>
+                            <p:separator/>
+                            <p:selectOneMenu value="#{MHCController.emId}" filter="true">
+                                <f:selectItems value="#{MHCController.fetchAllEmployee()}" var="e" itemValue="#{e.ID}" itemLabel="#{e.fname}"/>
+
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.approvedGoodRequiRapportbyApplicant()}" style="margin-top: -65px;margin-left: 155px;"/>
+                        </h:panelGrid>
+
+                    </h:form>
+                    <h:form>
+                        <h:panelGrid columns="1" style="margin-top: -123px;">
+                            <b:label value="Rapport of Good Requisition by Good"/>
+                            <p:separator/>
+                            <p:selectOneMenu value="#{MHCController.gdCo}" filter="true">
+                                <f:selectItem itemLabel="--------select--------"/>
+                                <f:selectItems value="#{MHCController.fetchAllGood()}" var="g" itemValue="#{g.goodcode}" itemLabel="#{g.goodName}"/>
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.approvedGoodRequiRapport()}"/>
+                        </h:panelGrid>
+
+
+
+                    </h:form>
+                </p:tab>
+                <p:tab title="Stock out Request Rapport">
+                    <h:form>
+                        <h:panelGrid columns="1">
+                            <b:label value="Rapport by Article"/>
+                            <p:selectOneMenu value="#{MHCController.gdCo}" filter="true">
+                                <f:selectItem itemLabel="--------select--------"/>
+                                <f:selectItems value="#{MHCController.fetchAllGood()}" var="g" itemValue="#{g.goodcode}" itemLabel="#{g.goodName}"/>
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" action="#{MHCController.generateRapportbyArticle()}" look="primary"/>
+                        </h:panelGrid>
+
+
+
+                    </h:form>
+                    <h:form>
+                        <h:panelGrid style="margin-left: 200px;margin-top: -95px;">
+                            <b:label value="Rapport by Applicant"/>
+                            <p:selectOneMenu value="#{MHCController.emId}" filter="true">
+                                <f:selectItems value="#{MHCController.fetchAllEmployee()}" var="e" itemValue="#{e.ID}" itemLabel="#{e.fname}"/>
+
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" action="#{MHCController.generateRapportbyApplicant()}" look="primary"/>
+                        </h:panelGrid>
+
+                    </h:form>
+
+                </p:tab>
+                <p:tab title="Stock in return">
+                    <h:form>
+                        <h:panelGrid columns="1">
+                            <b:label value="Return rapport by Article"/>
+                            <p:selectOneMenu value="#{MHCController.gdCo}" filter="true">
+                                <f:selectItem itemLabel="--------select--------"/>
+                                <f:selectItems value="#{MHCController.fetchAllGood()}" var="g" itemValue="#{g.goodcode}" itemLabel="#{g.goodName}"/>
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print"  look="primary" action="#{MHCController.generateReturnRapportbyArticle()}"/>
+                        </h:panelGrid>
+
+
+
+                    </h:form>
+                    <h:form>
+                        <h:panelGrid style="margin-left: 200px;margin-top: -95px;">
+                            <b:label value="Return rapport by Applicant"/>
+                            <p:selectOneMenu value="#{MHCController.emId}" filter="true">
+                                <f:selectItems value="#{MHCController.fetchAllEmployee()}" var="e" itemValue="#{e.ID}" itemLabel="#{e.fname}"/>
+
+                            </p:selectOneMenu>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.generateReturnRapportbyApplicant()}"/>
+                        </h:panelGrid>
+
+                    </h:form>
+                    <h:form>
+
+                        <h:panelGrid style="margin-left: 400px;margin-top: -95px;" columns="3">
+                            <p:outputLabel value="Return rapport by Time"/>
+
+                            <p:separator/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Starting Date"/>
+                            <p:calendar label="Starting Date" title="Starting date" placeholder="Starting date" pattern="yyyy-MM-dd" value="#{MHCController.startdate}"/>
+                            <p:outputLabel value=""/>
+                            <p:outputLabel value="Ending Date"/>
+                            <p:calendar label="Ending Date" placeholder="Ending Date" pattern="yyyy-MM-dd" value="#{MHCController.enddate}"/>
+                            <p:outputLabel value=""/>
+                            <b:commandButton value="Print" icon="print" look="primary" action="#{MHCController.generateReturnRapportbyTime()}"/>
+                            <!--</h:panelGrid>-->
+                        </h:panelGrid>
+                    </h:form>
+                </p:tab>
+            </p:tabView>
+        </p:panel>
+    </h:body>
+</html>
+

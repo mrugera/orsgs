@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="text-align: center">
+            <b:label value="EDIT SERVICES REQUISITIONS"/>
+            <p:messages/>
+            <p:outputLabel value="#{MHCController.sid}"/>
+            <p:separator/>
+
+            <b:dataTable value="#{MHCController.fetchAllServiceRequisition(MHCController.sid)}" var="p">
+                <b:dataTableColumn label="Service" value="#{p.servicereName}"/>
+                <b:dataTableColumn label="Quntity" value="#{p.quantity}"/>
+                <b:dataTableColumn label="Price per unit" value="#{p.unitPrice}"/>
+                <b:dataTableColumn label="Total Price" value="#{p.totalPrice}"/>
+                <b:dataTableColumn label="Supplier Name" value="#{p.supplierName}"/>
+                <b:dataTableColumn label="Supplier Telephone" value="#{p.supplierTelephone}"/>
+                <b:dataTableColumn>
+                    <h:form id="seri">
+
+
+                        <b:commandButton value="update" icon="check" look="primary" oncomplete="PF('editService').show()" action="#{MHCController.givemeRequiServCartList(p)}" update="jn: seri:"/>
+
+                        <p:dialog widgetVar="editService" header="Edit #{MHCController.sid}">
+                            <!--<b:panel>-->
+                            <h:panelGrid columns="2" cellpadding="3" style="height:220px;" id="jn">
+
+                                <p:outputLabel value="Service"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.servicereName}" readonly="true"/>
+                                <p:outputLabel value="Quantity"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.quantity}"/>
+                                <p:outputLabel value="Price/Unit"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.unitPrice}"/>
+                                <p:outputLabel value="Supplier Name"/>
+                                <b:inputText value="#{MHCController.requiservicecartlist.supplierName}"/>
+                                <p:outputLabel value="Supplier Tel"/>
+                                <b:inputText  value="#{MHCController.requiservicecartlist.supplierTelephone}"/>
+                            </h:panelGrid>
+                            <b:commandButton value="Confirm" style="margin-left: 50%" action="#{MHCController.editServiceRequiList()}"/>
+                            <!--</b:panel>-->
+
+
+                        </p:dialog>
+
+
+                    </h:form>
+                </b:dataTableColumn>
+
+            </b:dataTable>
+        </p:panel>
+
+    </h:body>
+</html>
+

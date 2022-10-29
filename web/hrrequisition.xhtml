@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h:form id="f2">
+            <p:panel>
+                
+                <b:dataTable value="#{MHCController.listedeRequisitionGoodHR}" var="regood">
+                    <b:dataTableColumn label="RequisitionNo" value="#{regood.requisitionNum}"/>
+                    <b:dataTableColumn label="Date" value="#{regood.requisitionDate}"/>
+                    <b:dataTableColumn label="Department Approval" value="#{regood.departmentApproval}"/>
+                    
+                    <b:dataTableColumn label="DAF Approval" value=" #{regood.dafApproval}"/>
+                    <b:dataTableColumn label="SEO Approval" value=" #{regood.seoApproval}"/>
+                    <b:dataTableColumn>
+                        <p:commandButton value="" icon="ui-icon-check" action="#{MHCController.takeRequisitionCartNO(regood.requisitionNum)}" ajax="false" update="f2:"/>
+                         <p:commandButton value="" icon="ui-icon-pencil"/>
+                    </b:dataTableColumn>
+                </b:dataTable>
+            </p:panel>
+        </h:form>
+    </h:body>
+</html>
+

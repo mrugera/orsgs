@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+        <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet"></link>
+        <style>
+            #header{
+                width: auto;
+                height: 170px;
+                
+            }
+/*            #navigation{
+                width: auto;
+                height: 50px;
+                                margin-top: 10px;
+                                margin-left: 10%;
+                margin:auto;
+                background-color:#003366;
+                border-radius: 10px;
+
+            }*/
+/*            #navigation ul{
+
+                list-style: none;
+
+
+
+
+            }*/
+/*            #navigation ul li{
+                float: left;
+                width: 120px;
+                height: 50px;
+                line-height: 50px;
+                margin-left: 150px;
+            }
+            #navigation ul li a{
+                text-decoration: none;
+                display: block;
+                font-size: 25px;
+                color: white;
+            }*/
+            #content{
+                margin-top: 5px;
+                width: auto;
+                height: 400px;
+                /*background-color: #006666;*/
+            }
+
+            #footer{
+                width: auto;
+                height: 50px;
+                background-color: #003366;
+                margin:auto;
+                /*margin-left: 10%;*/
+                margin-top:60px;
+                border-radius: 10px;
+            }
+            body{
+                background-color:white;
+            }
+        </style>
+    </h:head>
+    <h:body>
+
+        <div id="content">
+            <h:form>
+                <center>
+                    <!--<p:growl id="messages"/>-->
+                    <p:panel style="width: 400px;height: 550px;margin-top: 110px;">
+                        <p:messages/>
+                        
+                        <h1>Welcome ORSGS </h1>
+                        <p:separator/>
+                        <!--<hr/>-->
+                        <h:panelGrid columns="1" style="margin-top: 40px">
+                            <b:inputText value="#{MHCController.employee.username}" placeholder="Username"  style="width: 250px;height: 38px;margin-top: 90px; text-align: center" required="true" requiredMessage="Dont leave space"/>
+                            <b:inputSecret value="#{MHCController.employee.password}" placeholder="password" style="width: 250px;height: 38px;margin-top: 30px;text-align: center" />
+                            <!--<h:form>-->
+                            <b:commandButton value="Submit" style="margin-top: 20px;width: 259px;height: 40px;border-radius: 10px;background-color: #003366;color: white" action="#{MHCController.login()}" ajax="false"  look="primary"/>
+
+                            <!--</h:form>-->
+                            <p>I am new here   .<a href="">Contact Administrator</a></p>
+
+                        </h:panelGrid>
+                    </p:panel>
+                </center>
+            </h:form>
+
+
+
+        </div>
+<!--        <div id="footer">
+            <p style="text-align: center;padding: 13px 0px 5px 0px;color: white;font-family: serif">&copy; Copyright reserved to MHC and Developpers</p>
+        </div>-->
+
+    </h:body>
+</html>
+

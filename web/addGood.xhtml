@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+
+    </h:head>
+    <h:body>
+        <p:layout>
+            <p:layoutUnit position="center" size="500">
+                <h:form>
+                    <p:tabView>
+                        <p:tab title="Goods Addition">
+                            <p:messages/>
+                            <h:panelGrid columns="2" cellpadding="4" style="margin-left: 30%" id="gd">
+                                <p:outputLabel value="Item Code"/>
+                                <p:inputText value="#{MHCController.good.goodcode}" required="true"/>
+                                <p:outputLabel value="Name"/>
+                                <p:inputText value="#{MHCController.good.goodName}" required="true"/>
+                                <p:outputLabel value="Price per unit"/>
+                                <p:inputText value="#{MHCController.good.pricePerUnit}" required="true"/>
+                                <p:outputLabel value="Quantity"/>
+                                <p:inputText value="#{MHCController.good.quantity}" required="true"/>
+                                <p:outputLabel value="Expiration Date"/>
+                                <p:calendar pattern="dd-MM-yyyy" value="#{MHCController.good.expirationDate}" required="true"/>
+
+                                <p:commandButton value="Record" style="margin-left: 65px" action="#{MHCController.saveGoods()}" ajax="false" update="gd"/>
+                            </h:panelGrid>
+                        </p:tab>
+                        <p:tab title="Goods in Store">
+                            <p:panel>
+                                <b:dataTable value="#{MHCController.fetchAllGood()}" var="gd" pageLengthMenu="5,10,15">
+                                    <b:dataTableColumn label="Code" value="#{gd.goodcode}" orderable="false"/>
+                                    <b:dataTableColumn label="Good" value="#{gd.goodName}" orderable="false"/>
+                                    <b:dataTableColumn label="Quantity" value="#{gd.quantity}" orderable="false"/>
+                                    <b:dataTableColumn label="Price/Unit" value="#{gd.pricePerUnit}" orderable="false"/>
+                                    <!--<b:dataTableColumn label="Recorder" value="#/{gd.employee.fname} #{gd.employee.lname}" orderable="false"/>-->
+                                    <b:dataTableColumn label="Experation Date"  value="#{gd.expirationDate}" orderable="false"/>
+                                    <b:dataTableColumn label="State" value="#{gd.stateGood}" orderable="false"/>
+                                </b:dataTable>
+                            </p:panel>
+                        </p:tab>x
+                    </p:tabView>
+                </h:form>
+
+            </p:layoutUnit>
+        </p:layout>
+
+    </h:body>
+</html>
+

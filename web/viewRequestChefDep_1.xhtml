@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <!--<h:form>-->
+        <p:panel header="Stockout Done " style="text-align: center">
+            <p:messages/>
+
+            <!--            <p:dataTable value="#/{MHCController.fetchAllRequestCart()}" var="reqcart">
+                            <p:column headerText="Request Code">
+                                #/{reqcart.requestCode}
+                            </p:column>
+                            <p:column headerText="Request Date">
+                                #/{reqcart.requestDate}
+                            </p:column>
+                            <p:column headerText="List">
+                                <p:commandButton value="View Details"  onclick="PF('#/{reqcart.requestCode}').show()" >
+                                    <p:ajax listener="#/{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" update="dia"/>
+                                </p:commandButton>
+            
+                                <p:dialog widgetVar="#/{reqcart.requestCode}" modal="false" header="FULL DETAILS "  width="600" height="400">
+            
+                                    <p:panel> 
+            
+            
+                                        <b:dataTable value="#/{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" var="ag" id="dia">
+                                            <b:dataTableColumn label="Code" value="#/{ag.cartID}"/>
+                                            <b:dataTableColumn label="Good" value="#/{ag.good.goodName}"/>
+                                            <b:dataTableColumn label="Quantity Requested" value="#/{ag.quantityrequested}"/>
+                                        </b:dataTable>
+                                    </p:panel>
+            
+            
+                                </p:dialog>
+                            </p:column>
+                            <p:column headerText="Department Decision">
+                                #/{reqcart.departmentApproval}
+                            </p:column>
+                           
+                            <p:column headerText="Action">
+                                <h:form>
+                                    <p:commandButton value="#/{MHCController.manageDeptDeci(reqcart)}" action="#/{MHCController.changeDeptDeci(reqcart)}" ajax="false" />
+            
+                                </h:form>
+                            </p:column>
+                        </p:dataTable>-->
+            <b:label value="LISTE OF PENDING REQUESTS"/>
+            <b:dataTable value="#{MHCController.listedeRequestDept}" var="reqcart" pageLengthMenu="2,4,6,8,10">
+
+                <b:dataTableColumn label="RequestNum" value="#{reqcart.requestCode}"/>
+                
+                <b:dataTableColumn label="Applicant" value="#{reqcart.employee.fname}"/>
+                <b:dataTableColumn label="Date" value="#{reqcart.requestDate}"/>
+                <b:dataTableColumn label="DepartmentDecision" value="#{reqcart.departmentApproval}"/>
+                <b:dataTableColumn label="Request Status" value=" #{reqcart.requestStatus}"/>
+                <b:dataTableColumn label="Action">
+                    <h:form id="fom8">
+                        <b:commandButton icon="edit" oncomplete="PF('list').show()"  update="dt21: dial1: fom8:" action="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" value="items" look="primary"/>
+                        <p:dialog widgetVar="list" header="Item on #{reqcart.requestCode}" id="dial1">
+                            <b:dataTable value="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" var="ag" id="dt21">
+                                <b:dataTableColumn label="Code" value="#{ag.cartID}"/>
+                                <b:dataTableColumn label="Good" value="#{ag.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity Requested" value="#{ag.quantityrequested}"/>
+                            </b:dataTable>
+                            <b:commandButton value="Approve" look="primary" action="#{MHCController.approveRequestDepartment(reqcart)}"/>
+                        </p:dialog>
+                        <b:commandButton value="Comment this" icon="ui-icon-pencil" oncomplete="PF('com').show()" update="w: fom8:" look="info"/>
+                        <p:dialog widgetVar="com" header="Make a comment on #{reqcart.requestCode}" id="w">
+
+                            <b:inputTextarea  value="#{reqcart.deptComment}"/>
+                            <b:commandButton value="Send" icon="check" action="#{MHCController.deptCommentRequest(reqcart)}"/>
+                        </p:dialog>
+                       <b:commandButton value="view comment" icon="ui-icon-check" oncomplete="PF('m').show()" update="cmn: fom8:" look="primary"/>
+                        <p:dialog widgetVar="m" header="comment on #{reqcart.requestCode}" id="cmn">
+                            <p:outputLabel value="#{reqcart.deptComment}"/>
+                        </p:dialog>
+                       
+                    </h:form>
+                  
+                </b:dataTableColumn>
+
+            </b:dataTable>
+
+        </p:panel>
+        <!--</h:form>-->
+    </h:body>
+</html>
+

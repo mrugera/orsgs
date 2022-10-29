@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:b="http://bootsfaces.net/ui"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel header="Request to confirm " style="text-align: center">
+
+
+            <b:label value="List of pending Request to confirm "/>
+
+
+            <b:dataTable  value="#{MHCController.listedeRequestHRApproval}"  var="reqcart" paginated="true" searching="true" page-length-menu="5" >
+
+                <b:dataTableColumn label="Request Code" header-style='color:blue' orderable="false" value="#{reqcart.requestCode}"/>
+                <b:dataTableColumn label=" Request Date " orderable="false" header-style='color:blue' value="#{reqcart.requestDate}"/>
+
+                <b:dataTableColumn label="Department Decision" orderable="false" header-style='color:blue' value="#{reqcart.departmentApproval}"/>
+                <b:dataTableColumn label="Logistic Decision" orderable="false" header-style='color:blue' value="#{reqcart.logisticApproval}"/>
+                <b:dataTableColumn label="Action" orderable="false" header-style='color:blue' >
+                    <h:form id="fom11">
+
+
+                        <b:commandButton action="#{MHCController.goTOApproveEmployee(reqcart.requestCode)}" icon="check" tooltip="Approve"/>
+
+
+                        <b:commandButton icon="ui-icon-arrow-1-e" oncomplete="PF('pa').show()"  update="dt23: dial4: fom11:" action="#{MHCController.fetchAllRequestByRequeList(reqcart.requestCode)}" title="viewItems" value="view"/>
+                        <p:dialog widgetVar="pa" header="Item List on #{reqcart.requestCode}"  id="dial4">
+
+                            <b:dataTable value="#{MHCController.fetchAllRequestByRequeListOnApprove(reqcart.requestCode)}" var="v" id="dt23">
+                                <b:dataTableColumn label="Item Name" value="#{v.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity Requested" value="#{v.quantityrequested}"/>
+                                <b:dataTableColumn label="Quantity Received" value="#{v.quantityreceived}"/>
+
+                            </b:dataTable>
+
+
+
+                        </p:dialog>
+                     
+                    </h:form>
+                </b:dataTableColumn>
+
+
+            </b:dataTable>
+        </p:panel>
+    </h:body>
+</html>
+

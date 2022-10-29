@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="text-align: center">
+            <p:messages/>
+            <b:label value="LISTE OF APPROVED GOODS REQUISITION"/>
+            <p:separator/>
+
+            <b:dataTable value="#{MHCController.listeAllapprovedRequiGood}" var="regood" pageLengthMenu="2,4,6,8,10">
+                <b:dataTableColumn label="RequisitionNo" value="#{regood.requisitionNum}" orderable="false"/>
+                <b:dataTableColumn label="Date" value="#{regood.requisitionDate}" orderable="false"/>
+                <b:dataTableColumn label="Department Approval" value="  #{regood.departmentApproval}" orderable="false"/>
+
+                <b:dataTableColumn label="Action" orderable="false">
+                    <h:form id="jan">
+                        <b:commandButton  oncomplete="PF('Articles').show()"  update="jan2: jan1: jan:" action="#{MHCController.fetchAllGoodCartListDepa(regood.requisitionNum)}" tooltip="view list" value="view article" look="primary"/>
+                        <p:dialog widgetVar="Articles" header="#{regood.requisitionNum}" id="jan1">
+
+                            <b:dataTable value="#{MHCController.fetchAllGoodCartListDepa(regood.requisitionNum)}" var="v" id="jan2">
+
+                                <b:dataTableColumn label="Item Code" value="#{v.goodNo}" orderable="false"/>
+                                <b:dataTableColumn label="Item Name" value="#{v.good.goodName}" orderable="false"/>
+                                <b:dataTableColumn label="Quantity" value="#{v.quantity}" orderable="false"/>
+                                <b:dataTableColumn label="Price Per Quantity" value="#{v.unitPrice}" orderable="false"/>
+                                <b:dataTableColumn label="Supplier Name" value="#{v.supplierName}" orderable="false"/>
+                                <b:dataTableColumn label="Telephone" value="#{v.supplierTelephone}" orderable="false"/>
+                            </b:dataTable>
+      
+                        </p:dialog>
+                    </h:form>
+                </b:dataTableColumn>
+            </b:dataTable>
+
+
+
+
+        </p:panel>
+    </h:body>
+</html>
+

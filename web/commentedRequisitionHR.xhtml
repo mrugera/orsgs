@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:b="http://bootsfaces.net/ui">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <p:panel style="text-align: center">
+            <p:messages/>
+            <b:label value="LISTE OF COMMENTED REQUISITIONS OF GOODS"/>
+            <b:dataTable  value="#{MHCController.listedeCommentedRequisitionGoodHR}"  var="requi" border="false" pageLengthMenu="2,4.6,8">
+                <b:dataTableColumn label="Requisition Number" header-style='color:blue' orderable="false" value="#{requi.requisitionNum}"/>
+                <b:dataTableColumn label="Date" header-style='color:blue' orderable="false" value="#{requi.requisitionDate}"/>
+                <b:dataTableColumn label=" Department Decision " orderable="false" header-style='color:blue' value="#{requi.departmentApproval}"/>
+
+                <b:dataTableColumn label="Action">
+                    <h:form id="f1">
+                        <p:commandButton icon="ui-icon-pencil" oncomplete="PF('p').show()"  update="dt1: d4: f1:" action="#{MHCController.fetchAllGoodCartListDepa(requi)}"/>
+                        <p:dialog widgetVar="p" header="Item List on #{requi.requisitionNum}" id="d4">
+
+                            <b:dataTable value="#{MHCController.fetchAllGoodCartListDepa(requi.requisitionNum)}" var="v" id="dt1">
+                                
+                                <b:dataTableColumn label="Item Name" value="#{v.good.goodName}"/>
+                                <b:dataTableColumn label="Quantity" value="#{v.quantity}"/> 
+                                <b:dataTableColumn label="Price Per Quantity" value="#{v.unitPrice}"/>
+                                <b:dataTableColumn label="Supplier Name" value="#{v.supplierName}"/>
+                                <b:dataTableColumn label="Telephone" value="#{v.supplierTelephone}"/>
+                            </b:dataTable>
+
+
+
+                        </p:dialog>
+                        <p:commandButton value="View Comment" oncomplete="PF('comment').show()" update="j: f1:"/>
+                        <p:dialog widgetVar="comment" header="Comment on #{requi.requisitionNum}" id="j">
+                            <p:outputLabel value="#{requi.deptComment}"/>
+                        </p:dialog>
+                        <p:commandButton value="Edit my list" icon="ui-icon-pencil" action="#{MHCController.takeRequisitionCartNO(requi.requisitionNum)}" ajax="false"/>
+                    </h:form>
+                </b:dataTableColumn>
+            </b:dataTable>
+
+
+
+        </p:panel>
+    </h:body>
+</html>
+
